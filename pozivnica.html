@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="sr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Krstan - 3. rođendan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:"Quicksand",sans-serif;
+text-align:center;
+color:black;
+overflow-x:hidden;
+}
+
+/* POZADINA */
+
+.bg-fixed{
+position:fixed;
+inset:0;
+background:url("IMG_5224.jpeg") center/cover no-repeat;
+z-index:-3;
+}
+
+.bg-overlay{
+position:fixed;
+inset:0;
+background:rgba(255,255,255,0.65);
+z-index:-2;
+}
+
+/* BALONI */
+
+.balloons{
+position:fixed;
+top:-150px;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+}
+
+.balloon{
+position:absolute;
+border-radius:50%;
+opacity:0.85;
+animation:float linear infinite;
+}
+
+.balloon:after{
+content:"";
+position:absolute;
+width:2px;
+height:40px;
+background:#999;
+left:50%;
+top:100%;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0px);
+}
+
+100%{
+transform:translateY(120vh);
+}
+
+}
+
+/* SADRŽAJ */
+
+.overlay{
+min-height:100vh;
+padding:70px 20px;
+}
+
+/* SCROLL ANIMACIJA */
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:all 0.9s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* NASLOV */
+
+h1{
+font-family:"Baloo 2";
+font-size:60px;
+color:#4a6c8c;
+}
+
+/* TEKST */
+
+.main-text{
+font-family:"Baloo 2";
+font-size:32px;
+margin-top:15px;
+color:#6f8fa6;
+}
+
+/* BROJ */
+
+.number{
+font-family:"Baloo 2";
+font-size:120px;
+color:#ff9aa2;
+margin-top:10px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+
+}
+
+/* DATUM */
+
+.date{
+margin-top:40px;
+font-size:22px;
+line-height:1.8;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+margin-top:40px;
+font-size:28px;
+font-weight:600;
+color:#4a6c8c;
+}
+
+/* TEKST */
+
+.invite-text{
+margin-top:40px;
+font-size:18px;
+line-height:1.8;
+}
+
+/* MAPA */
+
+.map-section{
+margin-top:70px;
+}
+
+.map-section iframe{
+width:100%;
+max-width:650px;
+height:320px;
+border:0;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* FOOTER */
+
+footer{
+margin-top:90px;
+font-size:16px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+h1{font-size:42px;}
+.main-text{font-size:24px;}
+.number{font-size:80px;}
+.countdown{font-size:22px;}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg-fixed"></div>
+<div class="bg-overlay"></div>
+
+<div class="balloons"></div>
+
+<div class="overlay">
+
+<div class="reveal">
+<h1>Krstan</h1>
+</div>
+
+<div class="main-text reveal">
+te poziva na svoj
+</div>
+
+<div class="number reveal">
+3.
+</div>
+
+<div class="main-text reveal">
+rođendan 🎉
+</div>
+
+<div class="date reveal">
+ 27. septembar 2026<br>
+  16:00h
+
+</div>
+
+<div class="countdown reveal" id="countdown"></div>
+
+<div class="invite-text reveal">
+
+Radujem se da zajedno proslavimo moj rođendan 🎂
+
+<br><br>
+
+📍 Event centar Taša<br>
+Pljevlja
+
+<br><br>
+
+Molimo da dolazak potvrdite do<br>
+10. septembra
+
+</div>
+
+<div class="map-section reveal">
+
+<h2>Lokacija</h2>
+
+<iframe
+src="https://www.google.com/maps?q=Event%20centar%20Tasa%20Pljevlja&output=embed">
+</iframe>
+
+</div>
+
+<footer class="reveal">
+
+Vidimo se na zabavi 🎈
+
+</footer>
+
+</div>
+
+<script>
+
+/* SCROLL ANIMATION */
+
+function reveal(){
+
+const reveals = document.querySelectorAll(".reveal");
+
+for(let i=0;i<reveals.length;i++){
+
+const windowHeight = window.innerHeight;
+const elementTop = reveals[i].getBoundingClientRect().top;
+
+if(elementTop < windowHeight - 100){
+
+reveals[i].classList.add("active");
+
+}
+
+}
+
+}
+
+window.addEventListener("scroll", reveal);
+reveal();
+
+/* DINAMIČNI BALONI */
+
+const balloonContainer = document.querySelector(".balloons");
+
+const colors = [
+"#ff9aa2",
+"#a0e7e5",
+"#b4f8c8",
+"#fbe7c6",
+"#cdb4db",
+"#ffc8dd",
+"#ffd6a5"
+];
+
+function createBalloon(){
+
+const balloon = document.createElement("div");
+balloon.classList.add("balloon");
+
+balloon.style.left = Math.random()*100 + "%";
+
+const size = 30 + Math.random()*40;
+
+balloon.style.width = size + "px";
+balloon.style.height = size*1.3 + "px";
+
+balloon.style.background =
+colors[Math.floor(Math.random()*colors.length)];
+
+const duration = 5 + Math.random()*10;
+
+balloon.style.animationDuration = duration + "s";
+
+balloonContainer.appendChild(balloon);
+
+setTimeout(()=>{
+balloon.remove();
+}, duration*1000);
+
+}
+
+setInterval(createBalloon, 800);
+
+/* COUNTDOWN */
+
+const birthdayDate = new Date("September 27, 2026 16:00:00").getTime();
+const countdown = document.getElementById("countdown");
+
+setInterval(()=>{
+
+const now = new Date().getTime();
+const distance = birthdayDate - now;
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+if(distance>0){
+
+countdown.innerHTML =
+`${days} dana ${hours}h ${minutes}m ${seconds}s`;
+
+}else{
+
+countdown.innerHTML =
+"🎂 Danas slavim rođendan!";
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
